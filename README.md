@@ -65,7 +65,29 @@ python experiments/run_all.py             # full run, writes results/results.jso
 
 ## Results
 
-Results are being generated; see `results/summary.md` once the full run is committed.
+Full run on 2 CPU cores (about 24 min). Gap = (Cmax − reference) / reference.
+
+| Test | Reference | Best constructive | IG-PP | IG-LPP | IG-JPP | IG-PA |
+|---|---|---|---|---|---|---|
+| Paper Examples 1–4 | exhaustive optimum of each type | – | optimal | optimal | optimal | optimal |
+| Small: 2×5×11, 3×5×5, 4×5×3, 6×5×2 (80 instances) | proven PA optimum | NEH-PP 2.07% | 1.06% | 0.25% | 0.70% | **0.00% (80/80)** |
+| Medium: 10×5×5, 20×5×5 (20 instances) | lower bound | NEH-PA 4.02–9.56% | 4.99–7.95% | 3.82–5.77% | 1.68–3.67% | **0.46–1.99%** |
+| Large: 80×5×2, 80×5×5 (10 instances) | lower bound | NEH-PA 1.20–1.32% | 1.57–2.58% | 1.38–2.41% | 0.13–1.10% | **0.12–0.13%** |
+| Taillard ta011–ta020 as 20×5×2 | lower bound (CP-SAT) | NEH-PA 2.22% | 2.15% | 0.77% | 0.22% | **0.11% (8/10 optimal)** |
+
+Main findings
+
+- Every IG variant reaches its own type's optimum on all 80 small instances in 0.5 s, so the remaining gaps of
+  IG-PP, IG-LPP and IG-JPP are limits of the types, not of the method. The paper's exhaustive search needed up to
+  about 956 s per instance for PA.
+- With IG the ranking is PA < JPP < LPP < PP at every size, which follows the size of each type's solution space.
+  The paper's finding that the PP versions work best holds for its constructive heuristics, not for the types.
+- IG-PA found the best solution on all 50 medium, large and Taillard instances and is within 0.1–2.0% of a lower
+  bound that holds for every schedule.
+- Non-permutation schedules beat the best permutation schedule in 47 of the 80 small instances (about 1% shorter
+  on average), so the PA optimum is the best permutation schedule, not a global optimum.
+- IG-PP and IG-LPP still lose to NEH-PA on the 80-job instances: a better method cannot overcome a smaller
+  solution space.
 
 Full tables: [`results/summary.md`](results/summary.md). Raw data: [`results/results.json`](results/results.json).
 

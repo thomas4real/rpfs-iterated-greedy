@@ -35,9 +35,6 @@ def test_cpsat_matches_enumeration():
             assert solve(p.tolist(), n, m, l, t, tlim=30)[0] == opt[t]
 
 
-if __name__ == "__main__":
-    test_paper_examples(); test_cpsat_matches_enumeration(); test_taillard_regenerated(); print("all checks passed")
-
 
 def test_taillard_regenerated():
     from rpfs.instances import TAILLARD_SEEDS, TAILLARD_BKS, taillard_rpfs
@@ -45,3 +42,7 @@ def test_taillard_regenerated():
     assert int(p[0, 0, 0]) == 54
     _, c, _ = solve_ig(p, "PP", 2.0)
     assert c == TAILLARD_BKS["20x5"][0]
+
+
+if __name__ == "__main__":
+    test_paper_examples(); test_cpsat_matches_enumeration(); test_taillard_regenerated(); print("all checks passed")
